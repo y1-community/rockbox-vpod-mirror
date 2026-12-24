@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T09:41:07Z",
+  "generated_at": "2026-12-24T16:44:43Z",
   "source_repo": "y1-community/rockbox-vpod",
   "source_fallback_repo": "ryan-specter/rockbox-vpod",
   "mirror_repo": "y1-community/rockbox-vpod-mirror",
@@ -66,7 +66,91 @@
       "legacy": false
     }
   ],
-  "releases": [],
+  "releases": [
+    {
+      "tag": "4.0",
+      "title": "Portable Flashing Package: Rockbox 4.0 Stable",
+      "source_title": "Rockbox 4.0 Stable",
+      "source_url": "https://github.com/y1-community/rockbox-vpod/releases/tag/4.0",
+      "source_fallback_url": "https://github.com/ryan-specter/rockbox-vpod/releases/tag/4.0",
+      "published_at": "2026-12-24T03:41:02Z",
+      "prerelease": false,
+      "source_notes": "Rockbox 4.0\r\n\r\nThe latest iPod6G (240p) build running on Innioasis Y2.\r\n\r\nThe first time you set this up you'll be asked to assign MicroSD space to Rockbox in the iPod. Once you've done that you'll be taken into Rockbox where you can connect your USB to the PC and start loading songs and [iPod classic Rockbox themes](https://themes.rockbox.org/index.php?target=ipod6g)",
+      "assets": [
+        {
+          "name": "rom_y2-windows.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "windows",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 296676108,
+          "sha256": "cb317e0ebde5246faee9c275faa3a5c529978581cb147d73add271e88ff71f88",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip"
+        },
+        {
+          "name": "rom_y2-windows-legacy.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "windows-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 181769128,
+          "sha256": "15ad986967726f27a19e4225d0097231ce803e29624b6a2111b05768d8544426",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip"
+        },
+        {
+          "name": "rom_y2-linux.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "linux",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 408613391,
+          "sha256": "9627b6fad721d7a12bd9a6ca1f2ed9d131c84bf3ec2da1c31995ae564574d37f",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip"
+        },
+        {
+          "name": "rom_y2-linux-arm64.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "linux-arm64",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 233516461,
+          "sha256": "3fff3fea93eb8272c6a006fdd6b84879a8299520cc537ab516305a6a1036632a",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip"
+        },
+        {
+          "name": "rom_y2-linux-legacy.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "linux-legacy",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 180183454,
+          "sha256": "35cf383ddc2c43466f4ea6540bacd54923acce5871793c4ab485cb6cb2422f31",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip"
+        },
+        {
+          "name": "rom_y2-macos.zip",
+          "source_asset": "rom_y2.zip",
+          "platform": "macos",
+          "model": "Y2",
+          "type": "Stock",
+          "size": 216186013,
+          "sha256": "f3ed04545d8ab8bd1d68c1243637521b60de47efc82ffcd280bf8d1909bcff29",
+          "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip",
+          "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip"
+        }
+      ],
+      "original_assets": [
+        "rom_y2.zip",
+        "SHA256SUMS"
+      ],
+      "stats_url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/stats.txt"
+    }
+  ],
   "source_readme": {
     "path": "README.md",
     "source_path": "README.md",
