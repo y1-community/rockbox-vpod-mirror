@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T16:44:43Z",
+  "generated_at": "2026-12-24T21:44:58Z",
   "source_repo": "y1-community/rockbox-vpod",
   "source_fallback_repo": "ryan-specter/rockbox-vpod",
   "mirror_repo": "y1-community/rockbox-vpod-mirror",
@@ -75,7 +75,7 @@
       "source_fallback_url": "https://github.com/ryan-specter/rockbox-vpod/releases/tag/4.0",
       "published_at": "2026-12-24T03:41:02Z",
       "prerelease": false,
-      "source_notes": "Rockbox 4.0\r\n\r\nThe latest iPod6G (240p) build running on Innioasis Y2.\r\n\r\nThe first time you set this up you'll be asked to assign MicroSD space to Rockbox in the iPod. Once you've done that you'll be taken into Rockbox where you can connect your USB to the PC and start loading songs and [iPod classic Rockbox themes](https://themes.rockbox.org/index.php?target=ipod6g)",
+      "source_notes": "Preview development build. Not a finished release.\n\nRockbox 4.0 on the Innioasis Y2 with Iridium and vPod. One firmware in this repository. Rockbox expects a Windows (FAT32) format card.\n\nInstall:\n1. In Innioasis Updater CE, choose Rockbox for Y2 and click Install.\n2. Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n3. Back up your card and music first. Flashing writes the player and leaves the microSD card as it is. A new microSD card is set up as FAT32.\n\nVideo playback on this build (24 December 2026):\n- Rockbox's own MPEG player plays MPEG-1 (320x240) video with picture and sound. Hold Previous to rewind and Next to fast-forward, then let go to carry on. The wheel changes volume, and Rockbox's on-screen display shows time and volume.\n- Verified on the Colima test bench with stock Rockbox 4.0 for iPod Classic 6G: decoded frames advanced, audio output continued across seeks, and held Previous/Next seek showed the rewind and fast-forward OSD and resumed at the seek target. No Rockbox code was changed for video.\n- Not yet measured on the Y2 itself, and software MPEG-1 decoding is slow on the bench. Playback on Y2 hardware is still to come.\n- Evidence: https://github.com/ryan-specter/y2linux-vpod/blob/main/docs/evidence/2026-12-24-video-swarm/rockbox-video/README.md\n\nOther changes in this build:\n- The video decoder helper is at /data/podium/bin/podium-video in every first-install image. RepriseOS uses it; Rockbox uses its own MPEG player.\n- Onboarding, erase and reset default to FAT32. The Developer erase row is now simply Erase. HFS+ stays experimental as Erase as HFS+ under Settings > Developer.\n- Normal setup boots the prepared guest. If starting the guest fails, the ready page reads \"Your iPod is ready\" then \"Click start to begin, then connect to your computer to add music, videos, photos, games (or whatever you like)\", with a Start button.\n- Our own RepriseOS extensions are published in repriseOS-extensions/packages/ in ryan-specter/y2linux-vpod and embedded in every image at /data/podium/own-extensions/. The player merges this catalog over the official RepriseOS catalog, so own ids win and offline use still works.\n- Own extensions can carry Linux files in a linux tar.gz payload. YouTube Music does this. The files stage with the extension, apply with backups, restore after a rootfs update, and restore on removal.\n- Added Update Extensions to RepriseOS Get More..., Iridium Get More and Quick Menu Get More. It updates all installed RepriseOS/Iridium/vPod extensions and our Rockbox add-ons. Rockbox add-ons go into every .rockbox and .rockbox-* profile, so they work on any Rockbox fork.\n- Official RepriseOS extensions, homebrew apps and games come from the same catalogs as the RepriseOS Installer desktop app. Click-wheel game zips come from ryan-specter/y2linux-vpod with the y1-community mirror as fallback.\n- All six first-install flavours carry the same host tools, runner, extensions, own packages/Linux payloads, Rockbox add-ons and HFS+ fixes. Only the curated firmware differs.\n- Extras (extension-manager) is version 0.5.0 and shows Update Extensions as its fifth category row. The bridge job for it is op 40.\n\nChecks: the zip was rebuilt after the 24 December video fixes and re-uploaded as rom_y2.zip. Rockbox video playback and held Previous/Next seek were verified on the Colima test bench only. The Y2 was not flashed or measured for Rockbox video on this build. SHA-256 is in SHA256SUMS.\n",
       "assets": [
         {
           "name": "rom_y2-windows.zip",
@@ -83,8 +83,8 @@
           "platform": "windows",
           "model": "Y2",
           "type": "Stock",
-          "size": 296676108,
-          "sha256": "cb317e0ebde5246faee9c275faa3a5c529978581cb147d73add271e88ff71f88",
+          "size": 296725666,
+          "sha256": "af2539b4b0f37fc076624d0c23f31801cb820545e41ce9310adf82848fca12f6",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip"
         },
@@ -94,8 +94,8 @@
           "platform": "windows-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 181769128,
-          "sha256": "15ad986967726f27a19e4225d0097231ce803e29624b6a2111b05768d8544426",
+          "size": 181818686,
+          "sha256": "42f7212e22dd835c425965ee04aef90fdf7a54deda4fc28993335bb44fd571ae",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip"
         },
@@ -105,8 +105,8 @@
           "platform": "linux",
           "model": "Y2",
           "type": "Stock",
-          "size": 408613391,
-          "sha256": "9627b6fad721d7a12bd9a6ca1f2ed9d131c84bf3ec2da1c31995ae564574d37f",
+          "size": 408662949,
+          "sha256": "179f782e51562e8d45676d0671f12c0ca1c8ca442ab2b74556970553d804a066",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip"
         },
@@ -116,8 +116,8 @@
           "platform": "linux-arm64",
           "model": "Y2",
           "type": "Stock",
-          "size": 233516461,
-          "sha256": "3fff3fea93eb8272c6a006fdd6b84879a8299520cc537ab516305a6a1036632a",
+          "size": 233566019,
+          "sha256": "72dcead49f720ee2b9d37ba7b10da26f49c37442327b05162200f6310af5b5de",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip"
         },
@@ -127,8 +127,8 @@
           "platform": "linux-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 180183454,
-          "sha256": "35cf383ddc2c43466f4ea6540bacd54923acce5871793c4ab485cb6cb2422f31",
+          "size": 180233012,
+          "sha256": "234845aae0e5de0d8f99e98ade136c51511a62178b7d538de4973b2a066eb32a",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip"
         },
@@ -138,8 +138,8 @@
           "platform": "macos",
           "model": "Y2",
           "type": "Stock",
-          "size": 216186013,
-          "sha256": "f3ed04545d8ab8bd1d68c1243637521b60de47efc82ffcd280bf8d1909bcff29",
+          "size": 216235571,
+          "sha256": "65b4b1ca2acd10ca518cea64f4efe81c77e0b222c3054ab424dc1e96924b83f8",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip"
         }
