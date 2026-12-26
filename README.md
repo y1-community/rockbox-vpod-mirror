@@ -17,14 +17,15 @@ Rockbox 4.0 is iPod classic firmware and the most feature-complete and stable Ro
 
 **This is iPod classic firmware.** Rockbox is made for iPod classic hardware. vPod is the iPod Classic emulator that runs it on your Innioasis Y2, on top of Iridium, the Linux distribution forked from Y2Linux.
 
-1. Connect your Y2 to your computer and open Innioasis Updater CE.
-2. Choose Rockbox in the firmware list for Y2.
-3. Click Install and leave the cable alone until the player finishes.
-4. Put the microSD card in if it is out, then follow the first-start questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
+1. Take the microSD card out of the Y2.
+2. Connect your Y2 to your computer and open Innioasis Updater CE.
+3. Choose Rockbox in the firmware list for Y2.
+4. Click Install and leave the cable alone until the player has started.
+5. Read [what happens to the card](https://ryan-specter.github.io/y2linux-vpod/guide/rockbox/#card), then put it in and follow the questions. Select is Choose a Network. Menu is Don't connect. If it offers newer software, Menu is Use this version. A failed download offers Try Again.
 
 **RepriseOS and Rockbox preview releases are available for the Y2 in Innioasis Updater CE now.** Preview builds for PodBox, RockPod, iPod classic and Iridium Full are on GitHub; more firmwares will land in Updater CE in the future.
 
-**Flash first. Then the card.** Installing Rockbox writes the player and leaves the card as it is. A new card is wiped and repartitioned for vPod on the first start. Back up your music and files first. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
+**The card goes in last.** Take the microSD card out, install Rockbox, and put the card in when the player has started and asks for it. A new card is erased and divided in two: one part for your iPod, one for the programs of the player’s own Linux. Copy your files off it first. A card that already holds a vPod is kept as it is. To run the questions again later, open Iridium Settings, Reset, Set up again. That keeps the music.
 
 ## The Quick Menu on every firmware
 
@@ -33,9 +34,11 @@ Rockbox 4.0 is iPod classic firmware and the most feature-complete and stable Ro
 **Bluetooth, Wi-Fi and Audio Output settings are always close.** Hold **Menu/Back** and **Select/OK** together at any time, on any screen, on any firmware: iPod classic, RepriseOS, Rockbox, PodBox or RockPod. The Quick Menu opens over what you are doing. Turn the wheel to Bluetooth, Wi-Fi or Audio Output, press Select/OK to open it, then press Menu/Back to close the menu and go back. Your music keeps playing.
 
 **Power and Hold.** The Y2 has no separate Hold switch. A short press of **Power** turns Hold on or off on a lit screen. While Hold is on, the wheel, buttons and Quick Menu are ignored, but music keeps playing. Press Power again to unlock. On a dark screen, Power only wakes the screen; if Hold was on, press Power again to unlock. Hold Power for about 10 seconds to restart the Y2.
+
+FM radio and voice recording are not supported yet. See [what is not built yet](https://ryan-specter.github.io/y2linux-vpod/ipod-classic/#not-yet).
 ## Video
 
-**Rockbox 4.0 plays MPEG-1 video with picture and sound.** Hold Previous to rewind and Next to fast-forward, then let go to carry on. The player’s own on-screen display shows the time and volume. This passed on our test bench with Rockbox 4.0; it has not been measured on the Y2 yet, and software decoding is slow on the bench. See [What works tonight](https://ryan-specter.github.io/y2linux-vpod/progress/).
+**Rockbox plays MPEG films smoothly on the Y2, with picture and sound.** Open the film in Files and choose Play from beginning. Jumping to another place in a film isn’t confirmed on a player yet. [What works so far](https://ryan-specter.github.io/y2linux-vpod/progress/) says when it is.
 
 ## What is inside
 
@@ -43,7 +46,7 @@ Rockbox 4.0 is iPod classic firmware and the most feature-complete and stable Ro
 - The most feature-complete and stable Rockbox port for the Y2, built on the stable iPod Classic Rockbox firmware.
 - Iridium and vPod support underneath.
 - Rockbox plugins and themes, with the limits listed in the release notes.
-- MPEG-1 video playback and held Previous/Next seeking, verified on the test bench.
+- A film player for MPEG files, the ones that end in .mpg.
 
 ## Build this zip yourself
 
@@ -89,7 +92,7 @@ The builder reads every firmware payload from the tree or the fetched inputs: th
 
 ## Status
 
-Preview package built from the stable Rockbox 4.0 iPod Classic 6G firmware. Hardware rows are not all complete for this exact build. Rockbox expects a Windows (FAT32) format card. The project website lists what is verified.
+This is a preview, built from the stable Rockbox 4.0 for the iPod classic 6G. We use it on our own Y2. The project website says what works and what still goes wrong. Rockbox needs a card in Windows format (FAT32), and the set-up makes one.
 
 Rockbox is made by the Rockbox contributors at <a href="https://www.rockbox.org">rockbox.org</a>.
 
