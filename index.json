@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T08:51:11Z",
+  "generated_at": "2026-12-27T09:49:29Z",
   "source_repo": "y1-community/rockbox-vpod",
   "source_fallback_repo": "ryan-specter/rockbox-vpod",
   "mirror_repo": "y1-community/rockbox-vpod-mirror",
@@ -75,7 +75,7 @@
       "source_fallback_url": "https://github.com/ryan-specter/rockbox-vpod/releases/tag/4.0",
       "published_at": "2026-12-24T03:41:02Z",
       "prerelease": false,
-      "source_notes": "Preview development build. Not a finished release.\n\nRockbox 4.0 on the Innioasis Y2 with Iridium and vPod. One firmware in this repository. Rockbox expects a Windows (FAT32) format card.\n\nInstall:\n\n- In Innioasis Updater CE, choose Rockbox for Y2 and click Install.\n\n- Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n\n- Back up your card and music first. Flashing writes the player and leaves the microSD card as it is. A new microSD card is set up as FAT32.\n\nWhat changed in this build (r7, 27 December 2026):\n\n- Fixed the boot images. The initramfs grew, but the appended device-tree value /chosen/linux,initrd-end still had the old length, so the kernel failed to unpack the initramfs. The builder now moves it to 0x84000000 + the new ramdisk length and checks the result in both BOOTIMG and RECOVERY. A mismatched initrd-end is refused at build time.\n\n- Iridium repairs its own root and data partitions at startup. The init script runs e2fsck -p, escalates once to e2fsck -y when needed and rechecks before mounting read-only, so a damaged filesystem is repaired instead of stopping at \"Can't Start Up\".\n\n- The powered-off Charging screen now matches iPod classic 2.0.5: dark status bar, centred title, measured battery geometry with green tiles, bolt and plug, and a five-state cycle (partial 0, partial 1, partial 2, full, empty) at 571 ms per frame. The offline charger and the boot logo slots use it.\n\n- One keyboard for Iridium, RepriseOS, Rockbox and the Better Keyboard extension: three sets (abc, ABC and 123 with digits and every sign), a wide space key, delete, Done, and Play to change the set. Wi-Fi passphrases, YouTube Music search, extension inputs, Iridium's on-screen keyboard and Rockbox's Better Keyboard tray now match.\n\n- RepriseOS extensions updated: better-keyboard 1.0.1, wifi 0.1.1 and youtube-music 0.5.2. The rebuilt .rvx files are in the guest set and the catalogs.\n\n- Rockbox add-ons: wi-fi.rock and youtube_music.rock use the Better Keyboard library and open the themed keyboard tray. better_keyboard.rock is included.\n\n- Shared fixes are in all six first-install flavours; only the curated firmware differs.\n\n- In Rockbox 4.0, the Wi-Fi and YouTube Music add-ons open the themed Better Keyboard tray.\n\nEarlier changes (24 December 2026 build):\n\n- Rockbox's own MPEG player plays MPEG-1 (320x240) video with picture and sound. Hold Previous to rewind and Next to fast-forward, then let go to carry on. The wheel changes volume, and Rockbox's on-screen display shows time and volume.\n\n- Verified on the Colima test bench with stock Rockbox 4.0 for iPod Classic 6G: decoded frames advanced, audio output continued across seeks, and held Previous/Next seek showed the rewind and fast-forward OSD and resumed at the seek target. No Rockbox code was changed for video.\n\n- Not yet measured on the Y2 itself, and software MPEG-1 decoding is slow on the bench. Playback on Y2 hardware is still to come.\n\n- Evidence: https://github.com/ryan-specter/y2linux-vpod/blob/main/docs/evidence/2026-12-24-video-swarm/rockbox-video/README.md\n\nOther changes (24 December 2026):\n\n- The video decoder helper is at /data/podium/bin/podium-video in every first-install image. RepriseOS uses it; Rockbox uses its own MPEG player.\n\n- Onboarding, erase and reset default to FAT32. The Developer erase row is now simply Erase. HFS+ stays experimental as Erase as HFS+ under Settings > Developer.\n\n- Normal setup boots the prepared guest. If starting the guest fails, the ready page reads \"Your iPod is ready\" then \"Click start to begin, then connect to your computer to add music, videos, photos, games (or whatever you like)\", with a Start button.\n\n- Our own RepriseOS extensions are published in repriseOS-extensions/packages/ in ryan-specter/y2linux-vpod and embedded in every image at /data/podium/own-extensions/. The player merges this catalog over the official RepriseOS catalog, so own ids win and offline use still works.\n\n- Own extensions can carry Linux files in a linux tar.gz payload. YouTube Music does this. The files stage with the extension, apply with backups, restore after a rootfs update, and restore on removal.\n\n- Added Update Extensions to RepriseOS Get More..., Iridium Get More and Quick Menu Get More. It updates all installed RepriseOS/Iridium/vPod extensions and our Rockbox add-ons. Rockbox add-ons go into every .rockbox and .rockbox-* profile, so they work on any Rockbox fork.\n\n- Official RepriseOS extensions, homebrew apps and games come from the same catalogs as the RepriseOS Installer desktop app. Click-wheel game zips come from ryan-specter/y2linux-vpod with the y1-community mirror as fallback.\n\n- All six first-install flavours carry the same host tools, runner, extensions, own packages/Linux payloads, Rockbox add-ons and HFS+ fixes. Only the curated firmware differs.\n\n- Extras (extension-manager) is version 0.5.0 and shows Update Extensions as its fifth category row. The bridge job for it is op 40.\n\nChecks: built from the r7 tree with --iridium-revision 7 (update sequence 22907). Every zip passed unzip -tq and the builder's byte-level boot image check (BOOTIMG and RECOVERY with the corrected initrd-end). Host tests passed for the charger and boot art, keyboard sets and charset, Wi-Fi and YouTube Music extensions, the Rockbox plugins (including the wi-fi.rock and youtube_music.rock ARM builds) and the extension catalog. The ARM charger, offline charger and pointer programs were rebuilt. Built and checked on a computer. Not tested on a Y2: this build has not been flashed or started there. Try first on the Y2: does it start, does the powered-off Charging screen match, does the keyboard open in Wi-Fi and YouTube Music search, and does a damaged filesystem recover at startup. SHA-256: aa5663b0324f42f886b39d62107d321d24d7fdc409da62b3b53de37b83074eb2. The same value is in SHA256SUMS.\n",
+      "source_notes": "Preview development build. Not a finished release.\n\nRockbox 4.0 on the Innioasis Y2 with Iridium and vPod. One firmware in this repository. Rockbox expects a Windows (FAT32) format card.\n\nInstall:\n\n- In Innioasis Updater CE, choose Rockbox for Y2 and click Install.\n\n- Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n\n- Back up your card and music first. Flashing writes the player and leaves the microSD card as it is. A new microSD card is set up as FAT32.\n\nWhat changed in this build (r8, 27 December 2026):\n\n- Keyboards: Next finishes a text entry without adding a space; holding OK no longer finishes an entry. The three sets (abc, ABC and 123 with digits and every sign), a space key in each set, Previous deletes (held clears) and Play changes the set are shared by Iridium, RepriseOS's keyboard, the Better Keyboard extension and Rockbox's Better Keyboard plugin.\n\n- Search fields: with nothing typed, Back/Menu goes back to the previous page (as iPod classic search does). With text typed, Back/Menu dismisses the keyboard and leaves the results scrollable; Back/Menu again goes back. Iridium YouTube search and RepriseOS YouTube Music search both do this. In Rockbox YouTube Music, Next confirms the search and an empty search returns to the previous page.\n\n- Wi-Fi passwords: after typing a password and pressing Next/Done, a confirm tray asks Connect, Change Password or Back to List. Connect joins, Change Password reopens the keyboard with the typed text kept, and Back to List joins nothing. Dismissing an empty password field goes straight back to the network list with no tray. This applies to Iridium's Wi-Fi pages (Settings and setup), the RepriseOS Wi-Fi extension and the Rockbox Wi-Fi plugin.\n\n- RepriseOS extensions updated: wifi 0.1.2 and youtube-music 0.5.3. The rebuilt .rvx files are in the guest set and the packages catalog.\n\n- Rockbox add-ons rebuilt: wi-fi.rock (confirm tray), youtube_music.rock and better_keyboard.rock.\n\n- Shared fixes are in all six first-install flavours; only the curated firmware differs.\n\n- In Rockbox 4.0, the Wi-Fi add-on opens the confirm tray after the Better Keyboard password entry, YouTube Music search confirms with Next, and Better Keyboard finishes with Next instead of playing a space.\n\nEarlier changes (24 December 2026 build):\n\n- Rockbox's own MPEG player plays MPEG-1 (320x240) video with picture and sound. Hold Previous to rewind and Next to fast-forward, then let go to carry on. The wheel changes volume, and Rockbox's on-screen display shows time and volume.\n\n- Verified on the Colima test bench with stock Rockbox 4.0 for iPod Classic 6G: decoded frames advanced, audio output continued across seeks, and held Previous/Next seek showed the rewind and fast-forward OSD and resumed at the seek target. No Rockbox code was changed for video.\n\n- Not yet measured on the Y2 itself, and software MPEG-1 decoding is slow on the bench. Playback on Y2 hardware is still to come.\n\n- Evidence: https://github.com/ryan-specter/y2linux-vpod/blob/main/docs/evidence/2026-12-24-video-swarm/rockbox-video/README.md\n\nOther changes (24 December 2026):\n\n- The video decoder helper is at /data/podium/bin/podium-video in every first-install image. RepriseOS uses it; Rockbox uses its own MPEG player.\n\n- Onboarding, erase and reset default to FAT32. The Developer erase row is now simply Erase. HFS+ stays experimental as Erase as HFS+ under Settings > Developer.\n\n- Normal setup boots the prepared guest. If starting the guest fails, the ready page reads \"Your iPod is ready\" then \"Click start to begin, then connect to your computer to add music, videos, photos, games (or whatever you like)\", with a Start button.\n\n- Our own RepriseOS extensions are published in repriseOS-extensions/packages/ in ryan-specter/y2linux-vpod and embedded in every image at /data/podium/own-extensions/. The player merges this catalog over the official RepriseOS catalog, so own ids win and offline use still works.\n\n- Own extensions can carry Linux files in a linux tar.gz payload. YouTube Music does this. The files stage with the extension, apply with backups, restore after a rootfs update, and restore on removal.\n\n- Added Update Extensions to RepriseOS Get More..., Iridium Get More and Quick Menu Get More. It updates all installed RepriseOS/Iridium/vPod extensions and our Rockbox add-ons. Rockbox add-ons go into every .rockbox and .rockbox-* profile, so they work on any Rockbox fork.\n\n- Official RepriseOS extensions, homebrew apps and games come from the same catalogs as the RepriseOS Installer desktop app. Click-wheel game zips come from ryan-specter/y2linux-vpod with the y1-community mirror as fallback.\n\n- All six first-install flavours carry the same host tools, runner, extensions, own packages/Linux payloads, Rockbox add-ons and HFS+ fixes. Only the curated firmware differs.\n\n- Extras (extension-manager) is version 0.5.0 and shows Update Extensions as its fifth category row. The bridge job for it is op 40.\n\nChecks: built from the r8 tree with --iridium-revision 8 (update sequence 22908). Every zip passed unzip -tq and the builder's byte-level boot image check (BOOTIMG and RECOVERY verified). Host checks passed: Iridium Wi-Fi setup and 240p keyboard tests, RepriseOS Wi-Fi unit tests, Rockbox plugin tests (radio, Wi-Fi, Bluetooth, YouTube Music, themes, power-off, report-bug, Better Keyboard), the charset test, ARM .rock header verification, tools/classic-inputs (34 files) and the extension packaging tests. The rebuilt ARM binaries podium-radio, podium-conduit and iridium-youtube are in the images. No Colima emulator run was made for this build. Built and checked on a computer. Not tested on a Y2: this build has not been flashed or started there. Try first on the Y2: Wi-Fi password Next opens the confirm tray, Change Password keeps the text, an empty password returns to the list, YouTube search Menu hides the keyboard with results and goes back when empty, and Rockbox Wi-Fi and YouTube Music search. SHA-256: bc5093bb5786e307963767981590f6d0911b9f42fbbff63a0e2799255d5a9fa2. The same value is in SHA256SUMS.\n",
       "assets": [
         {
           "name": "rom_y2-windows.zip",
@@ -83,8 +83,8 @@
           "platform": "windows",
           "model": "Y2",
           "type": "Stock",
-          "size": 446684451,
-          "sha256": "d399359ac30dc5881262afd479c2e9db5dbc9d9972556a56783d11fe32c5727f",
+          "size": 446684961,
+          "sha256": "1275f794c628c5a010d18b0d8fc8f359a2ebd44fce548bb8767aebbdcad7ca20",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip"
         },
@@ -94,8 +94,8 @@
           "platform": "windows-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 331777471,
-          "sha256": "3da75987c0e917c9d4b332a246a1afc4aa31f02bd8824c8c1687265822266cdd",
+          "size": 331777981,
+          "sha256": "b15ec6ffc3014efb8f835cf041a607e748e57ada888a43c8761acf1ba5b76b90",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip"
         },
@@ -105,8 +105,8 @@
           "platform": "linux",
           "model": "Y2",
           "type": "Stock",
-          "size": 558621734,
-          "sha256": "9be4031b4bc7722a4931f4b3a7061fe8c2f83def647e9480bbfe09c0199beb1d",
+          "size": 558622244,
+          "sha256": "5872f007768cba372cd0c73e632119e84e20eb6ab58b49285492e915e7ea9c50",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip"
         },
@@ -116,8 +116,8 @@
           "platform": "linux-arm64",
           "model": "Y2",
           "type": "Stock",
-          "size": 383524804,
-          "sha256": "758aa0ede415e1e800599150ea7326c92bb9542fc84e1da422c1007400c92207",
+          "size": 383525314,
+          "sha256": "26e6f4bff9f47edfb8554f85c79f0aaf569d0836dc66d87363ad7a4bde29157b",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip"
         },
@@ -127,8 +127,8 @@
           "platform": "linux-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 330191797,
-          "sha256": "12114d45090c2398503051a3ed9c8c4d99c2bb46aac22c1bb9cd03205718fa20",
+          "size": 330192307,
+          "sha256": "a916c3aa9039eff519f3599a374751c2ddecf410880514e5a975acc93e04be4e",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip"
         },
@@ -138,8 +138,8 @@
           "platform": "macos",
           "model": "Y2",
           "type": "Stock",
-          "size": 366194346,
-          "sha256": "b9acbfaf5fbbb3c8f53e64a8e43f494ecb047504c4777f05b1fadb9b6e7c6a9c",
+          "size": 366194856,
+          "sha256": "ed5f2e722ab866eab321cd4130df22a8e0eed45ff2a2046dc036493828eac8fc",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip"
         }
