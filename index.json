@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T10:51:39Z",
+  "generated_at": "2026-12-28T16:01:00Z",
   "source_repo": "y1-community/rockbox-vpod",
   "source_fallback_repo": "ryan-specter/rockbox-vpod",
   "mirror_repo": "y1-community/rockbox-vpod-mirror",
@@ -75,7 +75,7 @@
       "source_fallback_url": "https://github.com/ryan-specter/rockbox-vpod/releases/tag/4.0",
       "published_at": "2026-12-24T03:41:02Z",
       "prerelease": false,
-      "source_notes": "Preview development build. Not a finished release.\n\n**You are testing a brand new emulator.** vPod is a new iPod classic emulator. Iridium is the Linux distribution that runs it on the Innioasis Y2. The software is still in development and can have bugs. Install this build as a tester, and keep a backup of your music and microSD card.\n\n**Report an issue or get help:**\n- GitHub: open a new issue at https://github.com/ryan-specter/y2linux-vpod/issues/new. Include the firmware name, the build (r14), what you did and what happened.\n- Discord: join https://discord.gg/zHrT2zrcek and send a message.\n\nRockbox 4.0 for the iPod Classic 6G on the Innioasis Y2 with Iridium and vPod. One firmware in this repository.\n\nInstall:\n\n- In Innioasis Updater CE, choose Rockbox for Y2 and click Install. These Updater CE entries are coming soon.\n\n- Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n\n- Back up your card and music first. Flashing erases the player. A new microSD card is set up as FAT32.\n\nWhat changed in this build (r15, 28 December 2026):\n\n- Playback speed and freezes: music and game audio no longer stutter and the\n  interface no longer freezes at the same regular pace. The r14 shadow-frame\n  path waited for vertical blanking and copied the whole 480x360 frame on\n  every present; that is removed and the panel presents directly again. The\n  500 ms panel diagnostics pass also samples 16 times fewer pixels. Screen\n  tearing on fast redraws can show again; a double-buffered panel path is\n  still to do.\n\n- Removed input devices: if a /dev/input/event* node disappears (for example\n  a test key device that was removed), podium-emulator now closes and forgets\n  it instead of spinning the main loop on POLLHUP. This was the source of the\n  periodic 185-226 ms audio gaps and the frozen interface measured on the Y2.\n\n- Date and time: setting the date and time in Rockbox, PodBox and RockPod now\n  sets the Y2 system clock, saves it to the hardware RTC and asks NTP to\n  resync. RepriseOS and iPod classic use the same PCF50635 clock path. The\n  runner also asks for an NTP resync 1 minute after a guest starts and every\n  15 minutes, replacing a stale or stopped ntpd while the network is Online.\n  Guests read the corrected host clock, so a manual set is kept briefly and\n  then corrected back to network time.\n\nThis build also carries the r14 changes: USB disk pages (Connected,\nSynchronizing, OK to Disconnect) in the guest, the on-screen keyboard space\nand toolbar fixes with the keyboard strip redraw fix, USB Charge or Connect\nmodes, flavour switching that keeps vPod Drive and music, the Insert MicroSD\nand Please Wait pages, backlight defaults, and the loading throbbers.\n\nChecks: built from master commit 7e908531 with --iridium-revision 15 (update\nsequence 22915). All six zips passed unzip -tq and the builder's byte-level\nBOOTIMG and RECOVERY check; shasum -c SHA256SUMS passes. Host checks passed:\ntest-emulator-hal (including dead input removal), test-emulator-ui,\ntest-s5l8702, test-host-clock, test-time-sync, test-iridium-240p (55 frames),\ntest-publish-flavour-roms, tools/site/gen.py, site-check (31 pages),\nglyphs.py --test, progress.py --test and mini-sites.py --check.\n\nBuilt and checked on a computer. Not tested on a Y2: this build has not been\nflashed or started on a Y2. Try first on the Y2: music and game audio with no\nregular stutter, the interface staying responsive, Rockbox date and time\nsurviving a restart and an NTP correction, RepriseOS and iPod classic clock\nset, and the r14 features.\n\nSHA-256: 8be93d192d53c8702f25460401e9307112d70cd94469401df39c212e43796760. The same value is in SHA256SUMS.\n",
+      "source_notes": "Preview development build. Not a finished release.\n\n**You are testing a brand new emulator.** vPod is a new iPod classic emulator. Iridium is the Linux distribution that runs it on the Innioasis Y2. The software is still in development and can have bugs. Install this build as a tester, and keep a backup of your music and microSD card.\n\n**Report an issue or get help:**\n- GitHub: open a new issue at https://github.com/ryan-specter/y2linux-vpod/issues/new. Include the firmware name, the build (r16), what you did and what happened.\n- Discord: join https://discord.gg/zHrT2zrcek and send a message.\n\nRockbox 4.0 for the iPod Classic 6G on the Innioasis Y2 with Iridium and vPod. One firmware in this repository.\n\nInstall:\n\n- In Innioasis Updater CE, choose Rockbox for Y2 and click Install. These Updater CE entries are coming soon.\n\n- Or download rom_y2.zip from this release and use it with Innioasis Updater, SP Flash Tool (Download Only), or mtkclient.\n\n- Back up your card and music first. Flashing erases the player. A new microSD card is set up as FAT32.\n\nWhat changed in this build (r16, 28 December 2026):\n\n- Playback speed and freezes: music and game audio no longer stutter and the\n  interface no longer freezes at the same regular pace. The r14 shadow-frame\n  path waited for vertical blanking and copied the whole 480x360 frame on\n  every present; that is removed and the panel presents directly again. The\n  500 ms panel diagnostics pass also samples 16 times fewer pixels. Screen\n  tearing on fast redraws can show again; a double-buffered panel path is\n  still to do.\n\n- Removed input devices: if a /dev/input/event* node disappears (for example\n  a test key device that was removed), podium-emulator now closes and forgets\n  it instead of spinning the main loop on POLLHUP. This was the source of the\n  periodic 185-226 ms audio gaps and the frozen interface measured on the Y2.\n\n- Date and time: setting the date and time in Rockbox, PodBox and RockPod now\n  sets the Y2 system clock, saves it to the hardware RTC and asks NTP to\n  resync. RepriseOS and iPod classic use the same PCF50635 clock path. The\n  runner also asks for an NTP resync 1 minute after a guest starts and every\n  15 minutes, replacing a stale or stopped ntpd while the network is Online.\n  Guests read the corrected host clock, so a manual set is kept briefly and\n  then corrected back to network time.\n\n- Audio output: unplugging headphones returns sound to the speaker, and\n  connecting or disconnecting a Bluetooth audio device switches the route to\n  it or back. A refused output pin now retries the saved route or restores the\n  headphone pin instead of leaving both switches off; the BlueZ query no\n  longer drops a just-connected device. Host and Colima tests pass; not tested\n  with a physical unplug or a paired Bluetooth headset on the Y2 in this\n  build.\n\n- Battery status: the battery reaches the charger's finish mark and full\n  latch, Iridium, the guest frame and the OK to Disconnect page now show\n  Charged at 100 %. Host and Colima tests pass; not verified live on the Y2\n  in this build.\n\n- USB sync speed and eject: default guest USB measures about 7.65 MB/s write\n  (was 1.54 MB/s), 7.57 MB/s sustained write and 5.90 MB/s cold read (was\n  4.23 MB/s) on a Y2 with a Mac, about +1.2 to +2.0 degrees C warmer.\n  Alternative mode measured 28.84 MB/s over 32 MiB. A host eject (macOS\n  LoEj=0, Linux LoEj=1, Windows Start=0) is handled by podium-msc and leaves\n  the player in disk mode until the cable is unplugged, so the guest is not\n  cold-booted while the computer is still attached. Verified on a Y2 with a\n  Mac and in Colima tests; no real Windows host was available. The final\n  podium-msc also expands the short iPod Classic Checkpoint to the full 2.0.5\n  record (VolumeFormat HFS+ or FAT32) so macOS can offer the Classic for sync\n  in Alternative mode; that part is unit-tested only.\n\n- New MTP Sync USB mode (Quick Menu > USB > Mode, third choice beside Default\n  and Alternative). A computer on the cable asks Charge or Connect even while\n  the iPod is running. Charge keeps the iPod running on a charge-only port;\n  Connect stops it and exposes the vPod volume over MTP as the player's own\n  drive and folders, with a Library folder of real Albums, Album Artists,\n  Artists and Genres playlists. Ejecting or unplugging ingests new songs into\n  Music and the iPod database (or Music only for Rockbox-only cards) before\n  the iPod restarts. Iridium Settings and the RepriseOS YouTube Music settings\n  have an Update iPod Library row that rebuilds the library while the iPod\n  keeps playing. Host and Colima tests pass; not tested on a Y2 or with a\n  Windows host in this build.\n\n- FM Radio: the new Y2 Radio RepriseOS extension opens Apple's own iPod\n  Classic Radio screen and drives the Y2 FM tuner from its model and tuner\n  controls, with a fallback to the Classic Radio player. Rockbox has a\n  matching themed FM Radio add-on, and the Quick Menu FM row switches Off, On\n  and Alt with the duplicate Alt prompt skipped when FM is already ready.\n  The corrected RVX is seeded (571f3b31); host and Colima tests pass. The\n  native Radio screen, a live tune and the Rockbox FM screen were not\n  verified on the Y2 in this build, and no real iPod Classic was attached.\n\n- Boot screen: the boot throbber is the OS X Tiger 12-capsule spinner with a\n  clean three-dot ellipsis. Host and Colima checks pass; not viewed on the Y2\n  panel in this build.\n\nThis build also carries the r14 changes: USB disk pages (Connected,\nSynchronizing, OK to Disconnect) in the guest, the on-screen keyboard space\nand toolbar fixes with the keyboard strip redraw fix, USB Charge or Connect\nmodes, flavour switching that keeps vPod Drive and music, the Insert MicroSD\nand Please Wait pages, backlight defaults, and the loading throbbers.\n\nChecks: built from master commit 88b2e637 with --iridium-revision 16 (update\nsequence 23116, on Y2Linux 1.0.0-beta.9.3.73). All six zips passed unzip -tq\nand the builder's byte-level BOOTIMG and RECOVERY check; shasum -c SHA256SUMS\npasses. Host and Colima checks passed: test-usb-mtp-sync, test-usb,\ntest-usb-cable-ask, test-present, test-usbd-guest, test-usbd-guest-ask,\ntest-usbd-usb-host, test-usbd-eject-stay, test-usb-eject-local,\ntest-usb-alternative-wake, test-msc, test-library, test-s5l8702,\ntest-own-extensions, test-extension-catalog, test-y2-host, test-emulator-hal, test-emulator-ui, test-host-clock,\ntest-time-sync, test-bt-route, test-iridium-240p, tools/classic-inputs and\ntools/site-check.\n\nBuilt and checked on a computer. Not tested on a Y2: this build has not been\nflashed or started on a Y2. Live Y2 checks for USB speed/eject and Alternative\nmode were done earlier on the running r15-time tree and are listed above;\nMTP Sync, the Classic Checkpoint expansion, the battery Charged state, audio\nroute switching, the native Y2 Radio screen, Rockbox FM, and the boot\nthrobber are host/Colima verified only. No real Windows host and no real iPod\nClassic were available.\n\nSHA-256: 2d666f1ae1c73437f93022c4f93ceb1b7c274977e7ffca7e49a311c6b8e2bd46. The same value is in SHA256SUMS.\n",
       "assets": [
         {
           "name": "rom_y2-windows.zip",
@@ -83,8 +83,8 @@
           "platform": "windows",
           "model": "Y2",
           "type": "Stock",
-          "size": 456145518,
-          "sha256": "1b04c038b03d04eb39c0dd0afd54782fe8890495a40a74da034afefc5a9bc587",
+          "size": 456201905,
+          "sha256": "66a95195f16a037c537c30a4da667541f21442b043d7ebc23681f54e5a0dcfb7",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows.zip"
         },
@@ -94,8 +94,8 @@
           "platform": "windows-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 341238538,
-          "sha256": "fc807c7f9065dd79f66ea7706590d0a599f5cad08d3c46c96cf99cd7eb090789",
+          "size": 341294925,
+          "sha256": "70f07449df61670dad96241d8eea27d9fcad0aa4fff7d83b9958171355b8315c",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-windows-legacy.zip"
         },
@@ -105,8 +105,8 @@
           "platform": "linux",
           "model": "Y2",
           "type": "Stock",
-          "size": 568082801,
-          "sha256": "e4838cf18c4814be28357646cae146f2a7881d63bcb972ebfc44a29d68878b64",
+          "size": 568139188,
+          "sha256": "e199b97a89b87f214c577458954e63424d597adc9ee49a6392287d6c13cba0c6",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux.zip"
         },
@@ -116,8 +116,8 @@
           "platform": "linux-arm64",
           "model": "Y2",
           "type": "Stock",
-          "size": 392985871,
-          "sha256": "fbaaac6b4d6e3f6b7cb7a5aeea34af163f9870133b66c4156da1576dd45a8c86",
+          "size": 393042258,
+          "sha256": "03fc38d76b5bf25c1c819aa821912b4eb49d90d195a49730cdfc84b4e5fd9fb5",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-arm64.zip"
         },
@@ -127,8 +127,8 @@
           "platform": "linux-legacy",
           "model": "Y2",
           "type": "Stock",
-          "size": 339652864,
-          "sha256": "332c64402c27ac1a72d644e3406086cfa53abbd74f42542fa62f75932d181171",
+          "size": 339709251,
+          "sha256": "43ec37f558792863c3c4e22c7d3c773fd7b5b486562cbd1d05f33fc0826ece95",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-linux-legacy.zip"
         },
@@ -138,8 +138,8 @@
           "platform": "macos",
           "model": "Y2",
           "type": "Stock",
-          "size": 375655413,
-          "sha256": "e549165bbd9e9cbc02de470b2f9a60322f44562ab8dc8cad763b55a968f20d15",
+          "size": 375711800,
+          "sha256": "20c8efeff1ba567f01f8587751cbc3f3e58aebc956d3e9262946ed0b0e1485db",
           "url": "https://github.com/y1-community/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip",
           "fallback_url": "https://github.com/ryan-specter/rockbox-vpod-mirror/releases/download/4.0/rom_y2-macos.zip"
         }
